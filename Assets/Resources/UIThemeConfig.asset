@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a7f23822895b4846b0f4b4379f0b73f, type: 3}
+  m_Name: UIThemeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::GameThemeConfig
+  bodyFont: {fileID: 11400000, guid: 3184b0c14e256bd478705fe0e7994b86, type: 2}
+  titleFont: {fileID: 11400000, guid: af4ca99bbba4d324b887e73fbd7f53f8, type: 2}
+  bodySourceFont: {fileID: 12800000, guid: 11d988c69f2ca96478fc7b90c40b4ac6, type: 3}
+  titleSourceFont: {fileID: 12800000, guid: e14004b28bdf774479792c2a0d85c029, type: 3}
+  applyOnSceneLoad: 1
+  titleMinFontSize: 48
+  onlyReplaceDefaultFonts: 1
+  replaceableFontNames:
+  - LiberationSans SDF
+  - LiberationSans SDF - Fallback
+  - LegacyRuntime
+  - Arial
+  textColor: {r: 0.9607843, g: 0.8784314, b: 0.5568628, a: 1}
+  textColorScope: 1
+  useOutline: 1
+  outlineColor: {r: 0.12156863, g: 0.078431375, b: 0.039215688, a: 1}
+  tmpOutlineWidth: 0.2
+  tmpFaceDilate: 0.1
+  legacyOutlineDistance: {x: 1.5, y: -1.5}
+  bodyOutlineMaterial: {fileID: 2100000, guid: 8ba7933173d74ca459fb9e5f0472982e, type: 2}
+  titleOutlineMaterial: {fileID: 2100000, guid: 1318c59c6e896d34f913c1ecc7773bcc, type: 2}
+  buttonLabelFont: {fileID: 11400000, guid: f22fd0039c185054e9f93eb8fe1bff8f, type: 2}
+  buttonLabelSourceFont: {fileID: 12800000, guid: f3df7c91a656bf248aa7c1191166905c, type: 3}
+  labelOutlineColor: {r: 0.16470589, g: 0.09411765, b: 0.039215688, a: 1}
+  labelOutlineWidth: 0.28
+  labelFaceDilate: 0.12
+  labelShadowColor: {r: 0.06, g: 0.03, b: 0.01, a: 0.85}
+  labelShadowOffset: {x: 0.6, y: -0.6}
+  labelShadowDilate: 0.3
+  labelLegacyOutlineDistance: {x: 2, y: -2}
+  labelLegacyShadowDistance: {x: 3, y: -3}
+  buttonLabelMaterial: {fileID: 2100000, guid: f550e426bd69238489d2b5c7ea37e176, type: 2}
+  styleButtons: 1
+  buttonVariants:
+  - id: gris
+    sprite: {fileID: 21300000, guid: e0b8203128fa25641a0a209b08fb0db8, type: 3}
+    spriteBorder: {x: 61, y: 22, z: 51, w: 22}
+  - id: marron
+    sprite: {fileID: 21300000, guid: f97a54987515ee343a8893796e6d559f, type: 3}
+    spriteBorder: {x: 26, y: 19, z: 26, w: 19}
+  - id: jade
+    sprite: {fileID: 21300000, guid: 4576a88cbc3b1fe4a811f2df1f431b22, type: 3}
+    spriteBorder: {x: 38, y: 21, z: 36, w: 21}
+  - id: musgo
+    sprite: {fileID: 21300000, guid: 9b249923bf67fbe4aa8c6f558aa2969a, type: 3}
+    spriteBorder: {x: 54, y: 20, z: 54, w: 20}
+  - id: clasico
+    sprite: {fileID: 21300000, guid: 20e75a2d11b54f9448f37234e520b8f3, type: 3}
+    spriteBorder: {x: 14, y: 10, z: 14, w: 10}
+  defaultVariantId: gris
+  variantRules:
+  - keywords: play|jugar|start|iniciar|continuar|reintentar|retry
+    variantId: gris
+  - keywords: control|opcion|option|ajuste
+    variantId: marron
+  - keywords: credit
+    variantId: jade
+  - keywords: exit|salir|regresar|volver|back|menu|quit
+    variantId: musgo
+  buttonImageType: 1
+  scaleMode: 0
+  fixedPixelsPerUnitMultiplier: 0.5
+  buttonImageColor: {r: 1, g: 1, b: 1, a: 1}
+  buttonColors:
+    m_NormalColor: {r: 0.87, g: 0.87, b: 0.87, a: 1}
+    m_HighlightedColor: {r: 0.96, g: 1, b: 0.84, a: 1}
+    m_PressedColor: {r: 0.56, g: 0.53, b: 0.49, a: 1}
+    m_SelectedColor: {r: 0.92, g: 0.97, b: 0.86, a: 1}
+    m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.6}
+    m_ColorMultiplier: 1.15
+    m_FadeDuration: 0.1
+  enforceMinButtonSize: 1
+  minButtonSize: {x: 240, y: 56}
+  fitLabelsBetweenGlyphs: 1
+  growButtonsToFitLabels: 1
+  maxButtonWidth: 520
+  labelSizeToHeight: 0.72
+  onlyReplaceDefaultButtonSprites: 1
+  replaceableButtonSpriteNames:
+  - UISprite
+  - Background
+  menuSceneNames:
+  - Menu
+  - Controlls
+  - Credits
+  messageBannerPrefab: {fileID: 3360284280339736082, guid: e866a6dba0dc00545964ffbe939f5fa5, type: 3}
+  bannerSprite: {fileID: 21300000, guid: 6bdc9a8b9896bc54fb442b7fb4c9b1fc, type: 3}
+  bannerSpriteBorder: {x: 16, y: 7, z: 16, w: 7}
+  bannerPixelsPerUnitMultiplier: 0.5
+  bannerOrnament: {fileID: 21300000, guid: 1410d2bc3ccbd33489868a603de44814, type: 3}
+  bannerOrnamentSize: {x: 22, y: 22}
+  bannerFontSize: 32
+  bannerUppercase: 1
+  bannerMaxTextWidth: 900
+  bannerPosition: {x: 0, y: 96}
+  bannerExtraPadding: {x: 6, y: 8}
+  bannerElementSpacing: 14
+  bannerSortingOrder: 400
+  bannerFadeIn: 0.25
+  bannerFadeOut: 0.3
+  bannerPopScale: 0.92
+  bannerRiseDistance: 18
+  bannerInscription: 1
+  bannerCharsPerSecond: 70
+  samplingPointSize: 72
+  atlasPadding: 8
+  atlasSize: 1024
+  characterSet: " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\xA1\xBF\xC1\xC9\xCD\xD3\xDA\xDC\xD1\xE1\xE9\xED\xF3\xFA\xFC\xF1\xAB\xBB\u201C\u201D\u2018\u2019\u2013\u2014\u2026\xB7\xB0\xD7"

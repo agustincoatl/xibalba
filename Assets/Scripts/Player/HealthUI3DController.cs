@@ -123,7 +123,7 @@ public class HealthUI3DController : MonoBehaviour
     private void BindToScene()
     {
         string sceneName = SceneManager.GetActiveScene().name;
-        if (sceneName == "Menu" || sceneName == "Credits" || sceneName == "Controlls")
+        if (GameSceneRules.IsMenuScene(sceneName))   // lista central en UIThemeConfig → Escenas de menú
         {
             sceneSuppressed = true;
             player = null;

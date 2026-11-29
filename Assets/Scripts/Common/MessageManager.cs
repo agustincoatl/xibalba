@@ -20,9 +20,16 @@ public class MessageManager : MonoBehaviour
     [SerializeField] private float defaultDuration = 2f;
     [SerializeField] private float fadeTime = 0.15f;
 
+    [Header("Estilo maya")]
+    [Tooltip("Usar el banner de piedra tallada del UIThemeConfig (Assets/Resources). " +
+             "Si no hay prefab configurado o hay UI asignada arriba, se usa el recuadro clasico.")]
+    [SerializeField] private bool useMayaBanner = true;
+
     private readonly Queue<MessageRequest> pending = new Queue<MessageRequest>();
     private Coroutine displayRoutine;
     private GameObject runtimeCanvas;
+    private MayaMessageBanner mayaBanner;
+    private bool mayaBannerChecked;
 
     private struct MessageRequest
     {
@@ -99,11 +106,19 @@ public class MessageManager : MonoBehaviour
 
     private IEnumerator DisplayRoutine()
     {
-        EnsureUI();
+        MayaMessageBanner banner = GetMayaBanner();
+        if (banner == null) EnsureUI();
 
         while (pending.Count > 0)
         {
             MessageRequest request = pending.Dequeue();
+
+            if (banner != null)
+            {
+                // Cartucho maya: aparece, se mantiene y se desvanece (mismo orden de cola).
+                yield return banner.Play(request.text, request.duration);
+                continue;
+            }
 
             panelGroup.gameObject.SetActive(true);
             messageText.text = request.text;
@@ -117,9 +132,27 @@ public class MessageManager : MonoBehaviour
             yield return Fade(1f, 0f);
         }
 
-        panelGroup.alpha = 0f;
-        panelGroup.gameObject.SetActive(false);
+        if (panelGroup != null)
+        {
+            panelGroup.alpha = 0f;
+            panelGroup.gameObject.SetActive(false);
+        }
         displayRoutine = null;
+    }
+
+    /// <summary>
+    /// Banner maya creado desde el UIThemeConfig (una sola vez). Null si esta desactivado,
+    /// si se asigno una UI propia en el Inspector o si el config no tiene prefab.
+    /// </summary>
+    private MayaMessageBanner GetMayaBanner()
+    {
+        if (!useMayaBanner || panelGroup != null) return null;
+        if (mayaBanner == null && !mayaBannerChecked)
+        {
+            mayaBannerChecked = true;
+            mayaBanner = MayaMessageBanner.CreateFromTheme(transform);
+        }
+        return mayaBanner;
     }
 
     private IEnumerator Fade(float from, float to)
@@ -150,6 +183,8 @@ public class MessageManager : MonoBehaviour
             panelGroup.alpha = 0f;
             panelGroup.gameObject.SetActive(false);
         }
+
+        if (mayaBanner != null) mayaBanner.HideImmediate();
     }
 
     private void EnsureUI()
@@ -211,7 +246,7 @@ public class MessageManager : MonoBehaviour
         rect.offsetMax = new Vector2(-24f, -10f);
 
         Text text = go.AddComponent<Text>();
-        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.font = GameTheme.LegacyFont(ThemeFontRole.Body);
         text.fontSize = 30;
         text.resizeTextForBestFit = true;
         text.resizeTextMinSize = 18;
@@ -221,6 +256,7 @@ public class MessageManager : MonoBehaviour
         text.horizontalOverflow = HorizontalWrapMode.Wrap;
         text.verticalOverflow = VerticalWrapMode.Overflow;
         text.supportRichText = false;
+        GameTheme.ApplyTextStyle(text, false);   // contorno del tema
         return text;
     }
 }

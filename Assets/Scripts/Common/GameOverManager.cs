@@ -158,10 +158,11 @@ public class GameOverManager : MonoBehaviour
         rect.sizeDelta = new Vector2(600, 100);
         var txt = go.AddComponent<Text>();
         txt.text = text;
-        txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        txt.font = GameTheme.LegacyFont(fontSize);
         txt.fontSize = fontSize;
         txt.alignment = TextAnchor.MiddleCenter;
         txt.color = Color.white;
+        GameTheme.ApplyTextStyle(txt, false);    // contorno del tema
     }
 
     private static Button CreateButton(Transform parent, string name, string label, Vector2 anchoredPos, UnityAction onClick)
@@ -187,11 +188,12 @@ public class GameOverManager : MonoBehaviour
         trect.offsetMax = Vector2.zero;
         var txt = txtGO.AddComponent<Text>();
         txt.text = label;
-        txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        txt.font = GameTheme.LegacyFont(ThemeFontRole.Body);
         txt.fontSize = 32;
         txt.alignment = TextAnchor.MiddleCenter;
         txt.color = Color.white;
 
+        GameTheme.StyleButton(btn);              // bloque de piedra + texto dorado
         return btn;
     }
 
