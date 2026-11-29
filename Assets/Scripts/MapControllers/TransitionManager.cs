@@ -144,29 +144,18 @@ public class TransitionManager : MonoBehaviour
         }
         else
         {
-            SpawnPoint chosen = null;
-            foreach (var sp in FindObjectsByType<SpawnPoint>(FindObjectsInactive.Exclude))
-            {
-                if (sp.id == spawnId || sp.id == sceneName)
-                {
-                    chosen = sp;
-                    break;
-                }
-            }
-
-            // Fallback: si el id guardado no existe en esta escena, usar cualquier
-            // SpawnPoint para no dejar al jugador fuera del mapa.
-            if (chosen == null)
-            {
-                foreach (var sp in FindObjectsByType<SpawnPoint>(FindObjectsInactive.Exclude))
-                {
-                    chosen = sp;
-                    break;
-                }
-            }
+            // Prioridad estricta: id exacto de la puerta > id = nombre de escena > primero (aviso).
+            // Antes se aceptaba "id exacto O nombre de escena" en el mismo bucle y ganaba el primero
+            // que devolvia FindObjectsByType (orden NO garantizado): al volver de Room-03 a Room-00
+            // podia elegirse el spawn "Room-00" (arriba) en vez de "Room-003" (abajo, junto a la puerta).
+            SpawnPoint chosen = FindSpawnPoint(spawnId, sceneName);
 
             if (chosen != null)
+            {
+                Rigidbody2D body = player.GetComponent<Rigidbody2D>();
+                if (body != null) body.position = chosen.transform.position;
                 player.transform.position = chosen.transform.position;
+            }
         }
 
         Physics2D.SyncTransforms();
@@ -180,6 +169,50 @@ public class TransitionManager : MonoBehaviour
 
         yield return Fade(0f);
         busy = false;
+    }
+
+    /// <summary>
+    /// Busca el SpawnPoint de destino en la escena recien cargada:
+    ///  1) el que tiene exactamente el id pedido por la salida (targetSpawnId),
+    ///  2) si no existe, el que se llama como la escena (compatibilidad con salidas antiguas),
+    ///  3) si tampoco, el primero por orden alfabetico (determinista) y se avisa en consola.
+    /// </summary>
+    private static SpawnPoint FindSpawnPoint(string spawnId, string sceneName)
+    {
+        SpawnPoint[] points = FindObjectsByType<SpawnPoint>(FindObjectsInactive.Exclude);
+        if (points == null || points.Length == 0)
+        {
+            Debug.LogWarning("[TransitionManager] La escena '" + sceneName + "' no tiene ningun SpawnPoint activo.");
+            return null;
+        }
+
+        SpawnPoint byScene = null;
+        SpawnPoint firstByName = null;
+        foreach (SpawnPoint sp in points)
+        {
+            if (sp == null) continue;
+            if (SameId(sp.id, spawnId)) return sp;                              // 1) coincidencia exacta: gana siempre
+            if (byScene == null && SameId(sp.id, sceneName)) byScene = sp;
+            if (firstByName == null || string.CompareOrdinal(sp.name, firstByName.name) < 0) firstByName = sp;
+        }
+
+        if (byScene != null)
+        {
+            if (!string.IsNullOrWhiteSpace(spawnId) && !SameId(spawnId, sceneName))
+                Debug.LogWarning("[TransitionManager] No existe el SpawnPoint '" + spawnId + "' en '" + sceneName +
+                                 "'. Se usa el spawn '" + byScene.id + "'. Revisa el Target Spawn Id de la salida.");
+            return byScene;
+        }
+
+        Debug.LogWarning("[TransitionManager] No existe el SpawnPoint '" + spawnId + "' en '" + sceneName +
+                         "'. Se usa '" + firstByName.id + "' (" + firstByName.name + ").");
+        return firstByName;
+    }
+
+    private static bool SameId(string a, string b)
+    {
+        if (string.IsNullOrWhiteSpace(a) || string.IsNullOrWhiteSpace(b)) return false;
+        return string.Equals(a.Trim(), b.Trim(), System.StringComparison.OrdinalIgnoreCase);
     }
 
     private IEnumerator Fade(float target)

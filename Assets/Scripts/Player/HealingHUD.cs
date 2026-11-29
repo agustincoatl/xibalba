@@ -26,6 +26,7 @@ public class HealingHUD : MonoBehaviour
 
         HealingHUD hud = go.AddComponent<HealingHUD>();
         hud.Build(source);
+        go.AddComponent<HUDVisibilityByScene>();   // se oculta en Menu/Controlls/Credits (lista en UIThemeConfig)
         return hud;
     }
 

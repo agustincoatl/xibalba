@@ -475,11 +475,12 @@ public class GameManager : MonoBehaviour
         rect.sizeDelta = new Vector2(900f, 120f);
 
         Text text = go.AddComponent<Text>();
-        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.font = GameTheme.LegacyFont(fontSize);
         text.text = content;
         text.fontSize = fontSize;
         text.alignment = TextAnchor.MiddleCenter;
         text.color = color;
+        GameTheme.ApplyTextStyle(text, false);   // contorno del tema (respeta el color propio)
         return text;
     }
 
@@ -512,10 +513,11 @@ public class GameManager : MonoBehaviour
 
         Text text = textGO.AddComponent<Text>();
         text.text = label;
-        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.font = GameTheme.LegacyFont(ThemeFontRole.Body);
         text.fontSize = 30;
         text.alignment = TextAnchor.MiddleCenter;
         text.color = Color.white;
+        GameTheme.StyleButton(button);           // bloque de piedra + texto dorado
         return button;
     }
 }
